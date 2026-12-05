@@ -1,277 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ameena Nuha's personal portfolio - Computer Science Engineering student, technology enthusiast and aspiring business professional.">
-    <title>Ameena Nuha | Portfolio</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d17">
+  <title>Ameena Nuha — Computer Science Engineering Student</title>
+  <meta name="description" content="Meet Ameena Nuha, a Computer Science Engineering student at VTU in Mysuru, exploring full-stack development, business analysis, product management and data analytics.">
+  <meta property="og:title" content="Ameena Nuha — Curious mind. Creative ideas. Ambitious goals.">
+  <meta property="og:description" content="Portfolio of Ameena Nuha: projects, learning journey, internship and career interests.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ameena-nuha.jpeg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23100d17'/%3E%3Ctext x='8' y='28' font-family='Arial' font-size='21' font-weight='700' fill='%23f59fbc'%3EAN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
 
-<header class="header">
-    <a href="#home" class="logo">AN<span>.</span></a>
+  <div class="welcome-screen" id="welcome-screen" aria-label="Welcome to Ameena Nuha's portfolio">
+    <div class="welcome-shell">
+      <div class="welcome-topline"><span class="brand-mark">AN</span><span>PERSONAL PORTFOLIO</span><span class="welcome-year">MYSURU · 2026</span></div>
+      <div class="welcome-layout">
+        <div class="welcome-copy">
+          <p class="mono">COMPUTER SCIENCE ENGINEERING · VTU</p>
+          <h1 class="welcome-name" aria-label="Ameena Nuha"><span data-scramble="AMEENA" aria-hidden="true">AMEENA</span><span data-scramble="NUHA" aria-hidden="true">NUHA</span></h1>
+          <p class="welcome-note">Turning curiosity into creativity<br>and ideas into reality.</p>
+          <div class="welcome-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="welcome-portrait"><img src="assets/welcome-ameena.jpeg" alt="Ameena Nuha seated in a café" width="960" height="1280"></div>
+      </div>
+      <div class="welcome-footer"><span>CURIOUS MIND · CREATIVE IDEAS · AMBITIOUS GOALS</span><span>WELCOME IN <b>↘</b></span></div>
+    </div>
+    <button class="skip-intro" id="skip-intro" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+  </div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-
-    <nav id="navMenu">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact" class="nav-contact">Let's Connect ↗</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Ameena Nuha, home"><span class="brand-mark">AN</span><span>Ameena Nuha</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <details class="more-menu">
+        <summary>More <span aria-hidden="true">⌄</span></summary>
+        <div class="more-panel">
+          <a href="#experience">Experience</a>
+          <a href="#professional-skills">Professional skills</a>
+          <a href="#achievements">Achievements & certificates</a>
+          <a href="#interests">Career interests</a>
+          <a href="#closing">Closing</a>
+        </div>
+      </details>
+      <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
     </nav>
-</header>
+  </header>
 
-<main>
-
-<section class="hero" id="home">
-    <div class="hero-content reveal">
-        <p class="eyebrow"><span class="status-dot"></span> OPEN TO INTERNSHIP OPPORTUNITIES</p>
-
-        <h1>Hello, I'm<br><span>Ameena Nuha.</span></h1>
-
-        <h2>Technology enthusiast. Creative thinker. Future professional.</h2>
-
-        <p class="hero-description">
-            I'm a Computer Science Engineering student passionate about
-            technology, business, creative problem-solving and building
-            meaningful digital experiences.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="btn primary-btn">Explore My Work ↗</a>
-            <a href="#contact" class="btn secondary-btn">Get In Touch</a>
+  <main id="main">
+    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="status-dot"></span> COMPUTER SCIENCE ENGINEERING · VTU</p>
+        <h1 class="hero-title reveal" id="hero-title"><span class="hero-small">Hello, I’m</span><span class="hero-name">Ameena <em>Nuha.</em></span></h1>
+        <p class="hero-tagline reveal">Turning curiosity into creativity<br class="desktop-break"> and ideas into reality.</p>
+        <p class="hero-role-line reveal"><span class="role-prefix">Currently:</span> <span id="typed-role" aria-live="polite"></span><span class="type-caret" aria-hidden="true"></span></p>
+        <p class="hero-intro reveal">A 5th-semester Computer Science Engineering student in Mysuru, building practical projects and exploring where technology meets people and business.</p>
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#projects">View my projects <span aria-hidden="true">↘</span></a>
+          <a class="button button-outline resume-button" href="assets/Ameena_Nuha_Cv.pdf" target="_blank" rel="noopener noreferrer">Open my CV <span aria-hidden="true">↗</span><small>Opens in a new tab</small></a>
+          <a class="text-link" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="social-links">
-            <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener">Instagram ↗</a>
+        <div class="hero-socials reveal" aria-label="Social links">
+          <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
         </div>
-    </div>
-
-    <div class="hero-visual reveal">
-        <div class="portrait-card">
-            <div class="portrait-top">CREATIVE MINDSET · TECH FUTURE</div>
-            <div class="portrait-art">
-                <div class="art-circle"></div>
-                <div class="art-initials">A<span>N</span></div>
-                <div class="art-caption">Building ideas into possibilities.</div>
-            </div>
-            <div class="portrait-bottom">
-                <span>AMEENA NUHA</span>
-                <span>2026 — PRESENT</span>
-            </div>
+      </div>
+      <div class="hero-visual reveal" data-tilt>
+        <div class="portrait-backdrop" aria-hidden="true"></div>
+        <div class="portrait-frame">
+          <img src="assets/ameena-nuha.jpeg" alt="Ameena Nuha in a black blazer" fetchpriority="high" width="1200" height="1400">
+          <span class="portrait-grain" aria-hidden="true"></span>
         </div>
-        <div class="floating-note">✦ Always learning, always growing.</div>
-    </div>
-</section>
+        <div class="portrait-caption"><span class="caption-dot"></span><span>MYSURU, KARNATAKA</span><span class="caption-year">2026</span></div>
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="floating-note note-creative"><span>01 / MINDSET</span><strong>Curious<br>by nature</strong></div>
+        <div class="floating-note note-builder"><span>02 / APPROACH</span><strong>Learn · Build · Grow</strong></div>
+      </div>
+      <div class="hero-bottomline"><span>SCROLL TO EXPLORE</span><span class="scroll-stem" aria-hidden="true"></span><span>01 — 12</span></div>
+    </section>
 
-<div class="marquee">
-    <div class="marquee-track">
-        <span>CREATIVITY ✳ TECHNOLOGY ✳ BUSINESS ✳ INNOVATION ✳ PROBLEM SOLVING ✳ </span>
-        <span>CREATIVITY ✳ TECHNOLOGY ✳ BUSINESS ✳ INNOVATION ✳ PROBLEM SOLVING ✳ </span>
-    </div>
-</div>
-
-<section class="section about" id="about">
-    <div class="section-label">01 / ABOUT ME</div>
-
-    <div class="section-heading">
-        <h2>Curious by nature.<br><span>Ambitious by choice.</span></h2>
-        <p>
-            I believe the best ideas happen when technology meets creativity
-            and a willingness to learn.
-        </p>
-    </div>
-
-    <div class="about-grid">
-        <div class="about-main">
-            <p>
-                I'm Ameena Nuha, a pre-final-year Computer Science Engineering
-                student. I enjoy exploring how technology can solve everyday
-                problems and create better experiences.
-            </p>
-            <p>
-                Beyond coding, I'm interested in business analysis, product
-                thinking, data and the connection between technology and people.
-                I love learning new things, working with others and turning
-                ideas into practical projects.
-            </p>
+    <section class="content-section section-shell about-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading reveal">
+        <p class="section-index">01 <span>/ ABOUT ME</span></p>
+        <h2 id="about-title">Who’s <em>Ameena?</em></h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-lead reveal">
+          <div class="about-profile-card">
+            <img src="assets/ameena-nuha.jpeg" alt="Ameena Nuha" loading="lazy" width="1200" height="1400">
+            <div><strong>Ameena Nuha</strong><span>Computer Science Engineering · 5th semester</span><span>ATME College of Engineering · VTU</span><span>Stack Development Intern · Virtualworks</span><small>Mysuru, Karnataka</small></div>
+          </div>
+          <p class="large-copy">Curious mind.<br><em>Creative ideas.</em><br>Ambitious goals.</p>
+          <span class="signature-rule" aria-hidden="true"></span>
+          <p class="mono about-location">MYSURU, KARNATAKA · INDIA</p>
         </div>
-
-        <div class="about-facts">
-            <div class="fact">
-                <span>01</span>
-                <div><strong>Education</strong><p>Computer Science Engineering</p></div>
-            </div>
-            <div class="fact">
-                <span>02</span>
-                <div><strong>Interests</strong><p>Technology · Business · Innovation</p></div>
-            </div>
-            <div class="fact">
-                <span>03</span>
-                <div><strong>Based in</strong><p>Mysuru, Karnataka, India</p></div>
-            </div>
+        <div class="about-body reveal">
+          <p>Hey! I’m Ameena Nuha, a Computer Science Engineering student pursuing my 5th semester at VTU, based in Mysuru, Karnataka.</p>
+          <p>I’m a technology enthusiast and creative thinker with interests in Full-Stack Development, Business Analysis, Product Management and Data Analytics. I’m currently gaining practical experience through a 60-day Stack Development internship at Virtualworks.</p>
+          <p>My projects explore web applications, Python, Flask, AI concepts, fitness technology and productivity tools. I enjoy learning new technologies, solving problems, building useful projects and improving a little every day.</p>
+          <p>Beyond technology, I’m proud of earning a Gold Medal in Science and a Silver Medal in General Knowledge.</p>
+          <p class="about-close">Curious mind. Creative ideas. Ambitious goals. <strong>That’s Ameena!</strong></p>
         </div>
-    </div>
-</section>
-
-<section class="section skills" id="skills">
-    <div class="section-label">02 / MY TOOLKIT</div>
-    <h2 class="section-title">Skills & <span>Interests.</span></h2>
-
-    <div class="skills-grid">
-        <div class="skill-card">
-            <span class="card-number">01</span>
-            <h3>Technical Skills</h3>
-            <div class="tags">
-                <span>Java</span><span>C</span><span>HTML</span>
-                <span>CSS</span><span>GitHub</span><span>MS Office</span>
-            </div>
+      </div>
+      <div class="about-pill-row reveal">
+        <span>Technology</span><span>Creative thinking</span><span>Meaningful projects</span><span>Continuous learning</span>
+      </div>
+      <div class="intro-band about-stats" aria-label="Portfolio highlights">
+        <div class="intro-band-inner">
+          <span><b>05</b><small>SEMESTER</small></span>
+          <i aria-hidden="true"></i><span><b>60</b><small>DAY INTERNSHIP</small></span>
+          <i aria-hidden="true"></i><span><b>11</b><small>PROJECTS</small></span>
+          <i aria-hidden="true"></i><span><b>01</b><small>CURIOUS MIND</small></span>
         </div>
+      </div>
+    </section>
 
-        <div class="skill-card">
-            <span class="card-number">02</span>
-            <h3>Business & Professional</h3>
-            <div class="tags">
-                <span>Business Analysis</span><span>Documentation</span>
-                <span>Analytical Thinking</span><span>Problem Solving</span>
-                <span>Communication</span><span>Teamwork</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <span class="card-number">03</span>
-            <h3>Areas of Interest</h3>
-            <div class="tags">
-                <span>Product Management</span><span>Data Analytics</span>
-                <span>Healthcare IT</span><span>Business Technology</span>
-                <span>Digital Innovation</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section projects" id="projects">
-    <div class="section-label">03 / SELECTED WORK</div>
-    <h2 class="section-title">Ideas into <span>Projects.</span></h2>
-    <p class="section-intro">A selection of concepts and digital projects I'm exploring and developing.</p>
-
-    <div class="projects-grid">
-
-        <article class="project-card">
-            <div class="project-visual visual-one"><span>01</span><b>MM.</b></div>
-            <div class="project-info">
-                <p class="project-type">FITNESS · WEB APPLICATION</p>
-                <h3>M.M FITNESS</h3>
-                <p>A fitness-focused platform concept with personalised workout experiences and user profiles.</p>
-                <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-                <a href="https://ameenanuha16.github.io/M.M-Fitness/" target="_blank" rel="noopener" class="project-link">View Project ↗</a>
-            </div>
+    <section class="content-section section-shell timeline-section" id="education" aria-labelledby="education-title">
+      <div class="section-heading reveal">
+        <p class="section-index">02 <span>/ LEARNING JOURNEY</span></p>
+        <h2 id="education-title">Building my <em>foundation.</em></h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-meta"><span>EDUCATION</span><span>ONGOING</span></div>
+          <div class="timeline-card">
+            <div><p class="mono">BACHELOR OF ENGINEERING</p><h3>Computer Science & Engineering</h3><p>ATME College of Engineering, Mysuru · Affiliated to VTU</p></div>
+            <div class="timeline-side"><b>5th semester</b><span>VTU CGPA 6.8 · after 4 semesters</span><span>Mysuru, Karnataka</span></div>
+          </div>
         </article>
-
-        <article class="project-card">
-            <div class="project-visual visual-two"><span>02</span><b>JT.</b></div>
-            <div class="project-info">
-                <p class="project-type">CAREER · WEB APPLICATION</p>
-                <h3>JobTrack</h3>
-                <p>A career-focused concept designed to help users explore opportunities based on their interests and profiles.</p>
-                <div class="tags"><span>Firebase</span><span>Web</span><span>UI Design</span></div>
-                <span class="project-link">Project concept</span>
-            </div>
+        <article class="timeline-item reveal" id="experience">
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span class="live-label"><i></i> CURRENT</span></div>
+          <div class="timeline-card">
+            <div><p class="mono">VIRTUALWORKS · 60-DAY INTERNSHIP</p><h3>Stack Development Intern</h3><p>Currently gaining practical experience, technical exposure and development experience while learning with a team and growing professionally.</p></div>
+            <div class="timeline-side"><b>In progress</b><span>60 days</span></div>
+          </div>
         </article>
+      </div>
+      <p class="section-footnote reveal">The internship is ongoing. Specific responsibilities and completed achievements will be added as they are confirmed.</p>
+    </section>
 
-        <article class="project-card">
-            <div class="project-visual visual-three"><span>03</span><b>GC.</b></div>
-            <div class="project-info">
-                <p class="project-type">AI · WELLNESS CONCEPT</p>
-                <h3>GlowCare AI</h3>
-                <p>An AI-powered skincare concept focused on making skincare information more accessible.</p>
-                <div class="tags"><span>AI Concept</span><span>Technology</span></div>
-                <span class="project-link">Project concept</span>
-            </div>
-        </article>
+    <section class="content-section section-shell skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading reveal">
+        <p class="section-index">03 <span>/ TECHNICAL SKILLS</span></p>
+        <h2 id="skills-title">Tools for the <em>journey.</em></h2>
+        <p class="section-subtitle">A growing toolkit, shaped by coursework, practice and projects.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><span class="skill-number">01</span><p class="mono">PROGRAMMING</p><h3>Languages</h3><div class="skill-chips"><span>Java</span><span>C</span><span>Python</span><span>JavaScript</span></div></article>
+        <article class="skill-card reveal"><span class="skill-number">02</span><p class="mono">WEB DEVELOPMENT</p><h3>Web</h3><div class="skill-chips"><span>HTML</span><span>CSS</span><span>Flask</span></div></article>
+        <article class="skill-card reveal"><span class="skill-number">03</span><p class="mono">DATABASE & TOOLS</p><h3>Building blocks</h3><div class="skill-chips"><span>SQLite</span><span>Firebase</span><span>Git</span><span>GitHub</span></div></article>
+        <article class="skill-card reveal"><span class="skill-number">04</span><p class="mono">PRODUCTIVITY</p><h3>Everyday tools</h3><div class="skill-chips"><span>Microsoft Word</span><span>Microsoft PowerPoint</span></div></article>
+      </div>
+      <div class="skill-note reveal"><span class="skill-note-star">✳</span><p>Skills grow through use. The project cards below show where I’ve applied different tools.</p></div>
+    </section>
 
-        <article class="project-card">
-            <div class="project-visual visual-four"><span>04</span><b>LS.</b></div>
-            <div class="project-info">
-                <p class="project-type">MAPPING · WEB APPLICATION</p>
-                <h3>LandScope</h3>
-                <p>A mapping-based project concept exploring location information and interactive land insights.</p>
-                <div class="tags"><span>Leaflet</span><span>Maps</span><span>Web</span></div>
-                <span class="project-link">Project concept</span>
-            </div>
-        </article>
+    <section class="content-section section-shell soft-section professional-section" id="professional-skills" aria-labelledby="professional-title">
+      <div class="section-heading reveal">
+        <p class="section-index">04 <span>/ PROFESSIONAL SKILLS</span></p>
+        <h2 id="professional-title">How I like to <em>work.</em></h2>
+      </div>
+      <div class="professional-grid">
+        <span class="professional-chip reveal">Analytical thinking <i>01</i></span>
+        <span class="professional-chip reveal">Problem-solving <i>02</i></span>
+        <span class="professional-chip reveal">Communication <i>03</i></span>
+        <span class="professional-chip reveal">Teamwork <i>04</i></span>
+        <span class="professional-chip reveal">Documentation <i>05</i></span>
+        <span class="professional-chip reveal">Creative thinking <i>06</i></span>
+        <span class="professional-chip reveal">Business analysis <i>07</i></span>
+        <span class="professional-chip reveal">Project coordination <i>08</i></span>
+        <span class="professional-chip reveal">Continuous learning <i>09</i></span>
+      </div>
+    </section>
 
-    </div>
-</section>
-
-<section class="section achievements" id="achievements">
-    <div class="section-label">04 / MILESTONES</div>
-    <h2 class="section-title">Little wins. <span>Big dreams.</span></h2>
-
-    <div class="achievement-list">
-        <div class="achievement">
-            <span class="achievement-icon">✦</span>
-            <div><h3>Science Gold Medal</h3><p>Academic achievement in Science.</p></div>
-            <span class="achievement-year">AWARD</span>
+    <section class="content-section section-shell projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading project-heading reveal">
+        <div><p class="section-index">05 <span>/ SELECTED WORK</span></p><h2 id="projects-title">Projects with <em>purpose.</em></h2></div>
+        <p class="section-subtitle">Eleven repositories, each one part of a growing learning journey.</p>
+      </div>
+      <div class="project-tools reveal">
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <button class="filter-button active" data-filter="all" type="button" aria-pressed="true">All <span>11</span></button>
+          <button class="filter-button" data-filter="built" type="button" aria-pressed="false">Built projects</button>
+          <button class="filter-button" data-filter="concept" type="button" aria-pressed="false">Concepts & prototypes</button>
+          <button class="filter-button" data-filter="ongoing" type="button" aria-pressed="false">Ongoing</button>
+          <button class="filter-button" data-filter="learning" type="button" aria-pressed="false">Learning</button>
         </div>
-        <div class="achievement">
-            <span class="achievement-icon">✧</span>
-            <div><h3>General Knowledge Silver Medal</h3><p>Recognition for General Knowledge.</p></div>
-            <span class="achievement-year">AWARD</span>
+        <span class="project-count" id="project-count" aria-live="polite">11 projects</span>
+      </div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <p class="project-note reveal"><span aria-hidden="true">↗</span> Project summaries follow the supplied brief and public repository descriptions. Technologies are listed only where the repository files or README support them.</p>
+    </section>
+
+    <section class="content-section section-shell achievements-section" id="achievements" aria-labelledby="achievements-title">
+      <div class="section-heading reveal">
+        <p class="section-index">06 <span>/ RECOGNITION & LEARNING</span></p>
+        <h2 id="achievements-title">Milestones & <em>certificates.</em></h2>
+      </div>
+      <div class="achievement-grid">
+        <article class="award-card reveal"><span class="award-icon" aria-hidden="true">✳</span><p class="mono">ACADEMIC ACHIEVEMENT</p><h3>Gold Medal in Science</h3><p>A distinction I’m proud to carry into my learning journey.</p></article>
+        <article class="award-card reveal"><span class="award-icon" aria-hidden="true">✦</span><p class="mono">ACADEMIC ACHIEVEMENT</p><h3>Silver Medal in General Knowledge</h3><p>Recognition for curiosity beyond the classroom.</p></article>
+        <article class="award-card reveal"><span class="award-icon" aria-hidden="true">✧</span><p class="mono">ACADEMIC ACHIEVEMENT · 2022–23</p><h3>NSTSE · Karnataka State Rank 30</h3><p>National Level Science Talent Search Examination.</p></article>
+      </div>
+      <div class="leadership-strip reveal">
+        <span class="mono">LEADERSHIP & MEMBERSHIPS</span>
+        <p><b>IET Member & Coordinator</b><i></i><b>IEEE Student Member</b><i></i><b>Tech Nova 2.0 · Event Coordinator · 2026</b></p>
+      </div>
+      <div class="certificate-heading reveal"><div><p class="mono">LEARNING & CERTIFICATE RECORD</p><h3>Learning, one step at a time.</h3></div><span class="certificate-note">Titles transcribed from the supplied CV.<br>Certificate scans were not included.</span></div>
+      <div class="certificate-grid" id="certificate-grid"></div>
+      <p class="section-footnote reveal">Certificate titles are listed from the CV. Add the original certificate images or PDFs to make individual certificates viewable.</p>
+    </section>
+
+    <section class="content-section section-shell interests-section" id="interests" aria-labelledby="interests-title">
+      <div class="section-heading reveal">
+        <p class="section-index">07 <span>/ WHERE I’M HEADED</span></p>
+        <h2 id="interests-title">Curious about <em>what’s next.</em></h2>
+        <p class="section-subtitle">I’m interested in work that connects technology, people and thoughtful product decisions.</p>
+      </div>
+      <div class="interest-field reveal">
+        <span>Full-Stack Development</span><span>Business Analysis</span><span>Product Management</span><span>Data Analytics</span><span>Healthcare IT</span><span>Technology & Business Integration</span><span>Digital Innovation</span>
+      </div>
+      <div class="opportunities-card reveal">
+        <span class="opportunity-orb" aria-hidden="true">✳</span>
+        <div><p class="mono">OPEN TO OPPORTUNITIES</p><h3>Internships, entry-level roles<br>and meaningful collaborations.</h3><p>Interested in learning with a team, contributing thoughtfully and growing through real work.</p></div>
+        <a class="button button-light" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="content-section section-shell contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy reveal">
+        <p class="section-index">08 <span>/ GET IN TOUCH</span></p>
+        <h2 id="contact-title">Let’s make<br><em>something meaningful.</em></h2>
+        <p>I’m open to internships, entry-level opportunities and professional collaborations. If something here feels like a good fit, I’d love to hear from you.</p>
+        <div class="contact-location"><span class="location-pin" aria-hidden="true">⌖</span><span>Mysuru, Karnataka, India</span></div>
+        <div class="contact-details"><a href="mailto:ameenanuha13@gmail.com">ameenanuha13@gmail.com <span aria-hidden="true">↗</span></a><a href="tel:+919611264570">+91 96112 64570</a></div>
+        <div class="contact-socials">
+          <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="achievement">
-            <span class="achievement-icon">✦</span>
-            <div><h3>Continuous Learning</h3><p>Building skills through projects, courses and practical experiences.</p></div>
-            <span class="achievement-year">ONGOING</span>
-        </div>
-    </div>
-</section>
+      </div>
+      <form class="contact-form reveal" id="contact-form" method="post">
+        <div class="form-topline"><span class="mono">SEND A NOTE</span><span class="form-status-dot" aria-hidden="true"></span></div>
+        <label for="visitor-name">Your name</label><input id="visitor-name" name="name" type="text" autocomplete="name" placeholder="How should I address you?">
+        <label for="visitor-email">Email address</label><input id="visitor-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="visitor-message">Message</label><textarea id="visitor-message" name="message" rows="4" placeholder="Tell me a little about what you have in mind…" required></textarea>
+        <button class="button button-primary form-submit" id="form-submit" type="submit" disabled>Contact form not configured <span aria-hidden="true">↗</span></button>
+        <p class="form-note" id="form-note">This form will activate when a real submission service is configured. No message will be sent from this page yet.</p>
+      </form>
+    </section>
 
-<section class="education">
-    <div class="section-label">05 / EDUCATION</div>
-    <h2>Learning today.<br><span>Leading tomorrow.</span></h2>
-    <div class="education-card">
-        <span class="education-year">CURRENTLY PURSUING</span>
-        <h3>Bachelor of Engineering</h3>
-        <p>Computer Science and Engineering</p>
-        <p>Visvesvaraya Technological University (VTU)</p>
-        <span class="education-note">Pre-final year · 5th semester</span>
-    </div>
-</section>
+    <section class="closing-section" id="closing" aria-label="Closing">
+      <div class="closing-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="mono reveal">THANK YOU FOR STOPPING BY</p>
+      <h2 class="reveal">The next idea<br><em>starts somewhere.</em></h2>
+      <p class="closing-signoff reveal">Maybe it starts with a conversation.</p>
+      <a class="closing-up reveal" href="#home" aria-label="Back to top">↑</a>
+    </section>
+  </main>
 
-<section class="contact section" id="contact">
-    <div class="section-label">06 / LET'S CONNECT</div>
-    <p class="contact-overline">HAVE AN OPPORTUNITY OR AN IDEA?</p>
-    <h2>Let's create<br><span>something meaningful.</span></h2>
-    <p>I'm always excited to connect, collaborate and explore new opportunities.</p>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">AN <span>·</span> Ameena Nuha</a>
+    <span class="footer-copy">© <span id="year">2026</span> Ameena Nuha · Built with care</span>
+    <a class="back-top" href="#home">Back to top ↑</a>
+  </footer>
 
-    <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener" class="btn primary-btn">Connect on LinkedIn ↗</a>
-
-    <div class="contact-socials">
-        <a href="https://github.com/ameenanuha16" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.instagram.com/nuhaa05_/" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.linkedin.com/in/ameena-nuha-1b3a54358/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-</section>
-
-</main>
-
-<footer>
-    <a href="#home" class="logo">AN<span>.</span></a>
-    <p>Designed with purpose by Ameena Nuha © <span id="year"></span></p>
-    <a href="#home">Back to top ↑</a>
-</footer>
-
-<script src="script.js"></script>
+  <dialog class="certificate-dialog" id="certificate-dialog" aria-labelledby="certificate-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close details">×</button>
+    <p class="mono">CERTIFICATE RECORD</p>
+    <h2 id="certificate-dialog-title"></h2>
+    <p id="certificate-dialog-issuer"></p>
+    <div class="dialog-file-note"><span aria-hidden="true">▧</span> The certificate image or PDF was not included with the supplied files.</div>
+  </dialog>
 </body>
 </html>
