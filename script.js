@@ -292,8 +292,8 @@
   } else {
     document.body.classList.add("intro-active");
     scrambleWelcomeName();
-    introTimer = window.setTimeout(dismissIntro, 3200);
-    one("#skip-intro").addEventListener("click", dismissIntro);
+    introTimer = window.setTimeout(dismissIntro, 5600);
+    one("#enter-portfolio").addEventListener("click", dismissIntro);
   }
 
   // Add a real service URL here to activate the contact form.
@@ -357,6 +357,128 @@
     drawAmbient();
     window.addEventListener("resize", resizeCanvas, {passive: true});
     window.addEventListener("pointermove", (event) => { pointer.x = event.clientX; pointer.y = event.clientY; }, {passive: true});
+  }
+
+  // The welcome scene's wireframe reacts to pointer movement and dragging.
+  const welcomeCanvas = one("#welcome-canvas");
+  const welcomeContext = welcomeCanvas && welcomeCanvas.getContext && welcomeCanvas.getContext("2d");
+  if (welcomeContext && !reducedMotion) {
+    let sceneWidth = 0;
+    let sceneHeight = 0;
+    let scenePoints = [];
+    let sceneFrame = 0;
+    const scenePointer = {x: -1000, y: -1000, targetX: -1000, targetY: -1000, dragging: false};
+    const cursorTrail = [];
+    function resizeWelcomeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      sceneWidth = welcomeCanvas.clientWidth;
+      sceneHeight = welcomeCanvas.clientHeight;
+      welcomeCanvas.width = Math.round(sceneWidth * ratio);
+      welcomeCanvas.height = Math.round(sceneHeight * ratio);
+      welcomeContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(66, Math.max(30, Math.floor(sceneWidth * sceneHeight / 27000)));
+      scenePoints = Array.from({length: count}, () => ({
+        x: Math.random() * sceneWidth, y: Math.random() * sceneHeight,
+        vx: (Math.random() - .5) * .34, vy: (Math.random() - .5) * .34
+      }));
+    }
+    function drawWelcomeCanvas() {
+      if (!welcomeCanvas.isConnected || intro.classList.contains("is-leaving")) return;
+      const ctx = welcomeContext;
+      ctx.clearRect(0, 0, sceneWidth, sceneHeight);
+      scenePointer.x += (scenePointer.targetX - scenePointer.x) * .16;
+      scenePointer.y += (scenePointer.targetY - scenePointer.y) * .16;
+      scenePoints.forEach((point, index) => {
+        const px = point.x - scenePointer.x;
+        const py = point.y - scenePointer.y;
+        const distanceToPointer = Math.hypot(px, py);
+        if (distanceToPointer < 175 && distanceToPointer > 1) {
+          const force = (1 - distanceToPointer / 175) * (scenePointer.dragging ? .17 : .065);
+          point.vx += px / distanceToPointer * force;
+          point.vy += py / distanceToPointer * force;
+        }
+        point.vx *= .995;
+        point.vy *= .995;
+        point.x += point.vx;
+        point.y += point.vy;
+        if (point.x < -8) point.x = sceneWidth + 8;
+        if (point.x > sceneWidth + 8) point.x = -8;
+        if (point.y < -8) point.y = sceneHeight + 8;
+        if (point.y > sceneHeight + 8) point.y = -8;
+        for (let next = index + 1; next < scenePoints.length; next += 1) {
+          const other = scenePoints[next];
+          const distance = Math.hypot(point.x - other.x, point.y - other.y);
+          if (distance < 150) {
+            const alpha = .34 * (1 - distance / 150);
+            ctx.strokeStyle = "rgba(122,112,240," + alpha.toFixed(3) + ")";
+            ctx.lineWidth = .8;
+            ctx.beginPath();
+            ctx.moveTo(point.x, point.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "rgba(25,220,238,.72)";
+        ctx.fillRect(point.x - 1, point.y - 1, 2, 2);
+      });
+
+      const pointerVisible = scenePointer.x > -100 && scenePointer.y > -100;
+      if (pointerVisible) {
+        cursorTrail.unshift({x: scenePointer.x, y: scenePointer.y});
+        if (cursorTrail.length > 10) cursorTrail.pop();
+        cursorTrail.forEach((point, index) => {
+          if (index === 0) return;
+          ctx.strokeStyle = "rgba(25,220,238," + (.22 * (1 - index / cursorTrail.length)).toFixed(3) + ")";
+          ctx.lineWidth = Math.max(.5, 2 - index * .14);
+          ctx.beginPath();
+          ctx.moveTo(cursorTrail[index - 1].x, cursorTrail[index - 1].y);
+          ctx.lineTo(point.x, point.y);
+          ctx.stroke();
+        });
+        const nearby = scenePoints.map((point) => ({point, distance: Math.hypot(point.x - scenePointer.x, point.y - scenePointer.y)}))
+          .filter((item) => item.distance < 235).sort((a, b) => a.distance - b.distance).slice(0, 7);
+        nearby.forEach(({point, distance}) => {
+          const alpha = (1 - distance / 235) * (scenePointer.dragging ? .68 : .4);
+          ctx.strokeStyle = "rgba(26,221,240," + alpha.toFixed(3) + ")";
+          ctx.lineWidth = scenePointer.dragging ? 1.15 : .75;
+          ctx.beginPath();
+          ctx.moveTo(scenePointer.x, scenePointer.y);
+          ctx.lineTo(point.x, point.y);
+          ctx.stroke();
+          ctx.fillStyle = "rgba(228,90,239," + (alpha * .8).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        const glow = ctx.createRadialGradient(scenePointer.x, scenePointer.y, 0, scenePointer.x, scenePointer.y, scenePointer.dragging ? 125 : 90);
+        glow.addColorStop(0, "rgba(27,218,241,.16)");
+        glow.addColorStop(.55, "rgba(102,79,232,.075)");
+        glow.addColorStop(1, "rgba(102,79,232,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(scenePointer.x - 125, scenePointer.y - 125, 250, 250);
+        ctx.strokeStyle = "rgba(30,220,240,.7)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(scenePointer.x, scenePointer.y, scenePointer.dragging ? 19 : 14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#20dcef";
+        ctx.beginPath();
+        ctx.arc(scenePointer.x, scenePointer.y, scenePointer.dragging ? 3.2 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      sceneFrame = window.requestAnimationFrame(drawWelcomeCanvas);
+    }
+    resizeWelcomeCanvas();
+    window.addEventListener("resize", resizeWelcomeCanvas, {passive: true});
+    intro.addEventListener("pointermove", (event) => {
+      const rect = welcomeCanvas.getBoundingClientRect();
+      scenePointer.targetX = event.clientX - rect.left;
+      scenePointer.targetY = event.clientY - rect.top;
+    }, {passive: true});
+    intro.addEventListener("pointerdown", () => { scenePointer.dragging = true; });
+    window.addEventListener("pointerup", () => { scenePointer.dragging = false; });
+    window.addEventListener("pointercancel", () => { scenePointer.dragging = false; });
+    sceneFrame = window.requestAnimationFrame(drawWelcomeCanvas);
   }
 
   if (!reducedMotion && window.matchMedia("(pointer:fine)").matches) {
