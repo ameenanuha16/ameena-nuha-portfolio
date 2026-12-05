@@ -319,7 +319,8 @@
     let width = 0;
     let height = 0;
     let points = [];
-    const pointer = {x: -1000, y: -1000};
+    const pointer = {x: -1000, y: -1000, dragging: false};
+    const ambientTrail = [];
     function resizeCanvas() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
@@ -340,23 +341,61 @@
         if (point.x < 0 || point.x > width) point.vx *= -1;
         if (point.y < 0 || point.y > height) point.vy *= -1;
         const dx = point.x - pointer.x, dy = point.y - pointer.y;
-        if (Math.hypot(dx, dy) < 95) { point.x += dx * .012; point.y += dy * .012; }
+        const pointerDistance = Math.hypot(dx, dy);
+        if (pointerDistance < 205 && pointerDistance > 1) {
+          const force = (1 - pointerDistance / 205) * (pointer.dragging ? .34 : .14);
+          point.vx += dx / pointerDistance * force;
+          point.vy += dy / pointerDistance * force;
+        }
+        point.vx *= .993;
+        point.vy *= .993;
         ctx.fillStyle = "rgba(206,157,190,.55)";
         ctx.fillRect(point.x - 1, point.y - 1, 2, 2);
         for (let next = index + 1; next < points.length; next += 1) {
           const other = points[next], distance = Math.hypot(point.x - other.x, point.y - other.y);
-          if (distance < 118) {
-            ctx.strokeStyle = "rgba(159,226,211," + (.14 * (1 - distance / 118)) + ")";
-            ctx.lineWidth = .65; ctx.beginPath(); ctx.moveTo(point.x, point.y); ctx.lineTo(other.x, other.y); ctx.stroke();
+          if (distance < 158) {
+            ctx.strokeStyle = "rgba(121,112,240," + (.28 * (1 - distance / 158)) + ")";
+            ctx.lineWidth = .75; ctx.beginPath(); ctx.moveTo(point.x, point.y); ctx.lineTo(other.x, other.y); ctx.stroke();
           }
         }
       });
+      if (pointer.x > -100 && pointer.y > -100) {
+        ambientTrail.unshift({x: pointer.x, y: pointer.y});
+        if (ambientTrail.length > 9) ambientTrail.pop();
+        ambientTrail.forEach((spot, index) => {
+          if (index === 0) return;
+          ctx.strokeStyle = "rgba(25,220,238," + (.2 * (1 - index / ambientTrail.length)) + ")";
+          ctx.lineWidth = Math.max(.5, 1.8 - index * .14);
+          ctx.beginPath(); ctx.moveTo(ambientTrail[index - 1].x, ambientTrail[index - 1].y); ctx.lineTo(spot.x, spot.y); ctx.stroke();
+        });
+        const nearby = points.map((point) => ({point, distance: Math.hypot(point.x - pointer.x, point.y - pointer.y)}))
+          .filter((item) => item.distance < 245).sort((a, b) => a.distance - b.distance).slice(0, 6);
+        nearby.forEach(({point, distance}) => {
+          const alpha = (1 - distance / 245) * (pointer.dragging ? .7 : .42);
+          ctx.strokeStyle = "rgba(25,220,238," + alpha + ")";
+          ctx.lineWidth = pointer.dragging ? 1.25 : .8;
+          ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(point.x, point.y); ctx.stroke();
+          ctx.fillStyle = "rgba(228,90,239," + (alpha * .8) + ")";
+          ctx.beginPath(); ctx.arc(point.x, point.y, 2.2, 0, Math.PI * 2); ctx.fill();
+        });
+        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, pointer.dragging ? 135 : 100);
+        glow.addColorStop(0, "rgba(27,218,241,.13)");
+        glow.addColorStop(.55, "rgba(102,79,232,.07)");
+        glow.addColorStop(1, "rgba(102,79,232,0)");
+        ctx.fillStyle = glow; ctx.fillRect(pointer.x - 135, pointer.y - 135, 270, 270);
+        ctx.strokeStyle = "rgba(30,220,240,.76)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(pointer.x, pointer.y, pointer.dragging ? 17 : 12, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#20dcef"; ctx.beginPath(); ctx.arc(pointer.x, pointer.y, pointer.dragging ? 3 : 2.4, 0, Math.PI * 2); ctx.fill();
+      }
       window.requestAnimationFrame(drawAmbient);
     }
     resizeCanvas();
     drawAmbient();
     window.addEventListener("resize", resizeCanvas, {passive: true});
     window.addEventListener("pointermove", (event) => { pointer.x = event.clientX; pointer.y = event.clientY; }, {passive: true});
+    window.addEventListener("pointerdown", () => { pointer.dragging = true; });
+    window.addEventListener("pointerup", () => { pointer.dragging = false; });
+    window.addEventListener("pointercancel", () => { pointer.dragging = false; });
   }
 
   // The welcome scene's wireframe reacts to pointer movement and dragging.
